@@ -1,0 +1,17 @@
+<section class="profile-page" *ngIf="user$ | async as user">
+  <header class="profile-heading">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>Profile</h1>
+    <p>Your SpeakUp account details.</p>
+  </header>
+  <article class="profile-card">
+    <div class="profile-avatar" aria-hidden="true">{{ user.displayName.charAt(0).toUpperCase() }}</div>
+    <dl>
+      <div><dt>Full name</dt><dd>{{ user.displayName }}</dd></div>
+      <div><dt>Username</dt><dd>{{ user.username }}</dd></div>
+      <div><dt>Email</dt><dd>{{ user.email || 'Not provided' }}</dd></div>
+      <div><dt>Member since</dt><dd>{{ user.createdAt | date:'longDate' }}</dd></div>
+    </dl>
+    <a routerLink="/dashboard" class="profile-link">Back to dashboard</a>
+  </article>
+</section>

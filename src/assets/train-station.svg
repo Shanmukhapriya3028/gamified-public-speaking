@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Train station at sunrise</title>
+  <desc id="desc">Passengers wait on a platform beside a blue train as the sun rises behind the station.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6c987"/><stop offset="1" stop-color="#e9f2f6"/></linearGradient>
+    <linearGradient id="train" x2="0" y2="1"><stop stop-color="#4f9ac0"/><stop offset="1" stop-color="#236185"/></linearGradient>
+  </defs>
+  <rect width="900" height="420" rx="18" fill="url(#sky)"/>
+  <circle cx="710" cy="112" r="54" fill="#fff0bc"/>
+  <path d="M0 245 120 155l110 78 125-120 145 132 120-96 155 93 125-80v123H0Z" fill="#a6c6c6"/>
+  <path d="M0 265h900v68H0z" fill="#d7d1c1"/>
+  <path d="M30 200h285l-34-83H70z" fill="#f7f3e8"/><path d="M58 198h9v-57h-9zm214 0h9v-57h-9z" fill="#6a8790"/>
+  <path d="M0 330h900v90H0z" fill="#535f68"/><path d="M0 350h900" stroke="#e6d9a6" stroke-width="5" stroke-dasharray="26 20"/>
+  <path d="M202 252h595a33 33 0 0 1 33 33v45H190v-65a13 13 0 0 1 12-13Z" fill="url(#train)"/>
+  <path d="M223 263h115v62H223zm137 0h115v62H360zm137 0h115v62H497zm137 0h100v62H634z" fill="#d8edf2"/>
+  <path d="M212 329h618" stroke="#f2c76f" stroke-width="8"/><circle cx="282" cy="341" r="15" fill="#263b48"/><circle cx="752" cy="341" r="15" fill="#263b48"/>
+  <g fill="#3b4e5b"><circle cx="116" cy="243" r="12"/><path d="M108 257h16l10 51h-36zm-7 47h9l-5 29h-9zm25 0h9l8 29h-9z"/><circle cx="161" cy="251" r="10"/><path d="M154 263h14l8 43h-29zm-8 42h8l-4 27h-8zm20 0h8l7 27h-8z"/></g>
+  <g fill="#546d7b"><circle cx="858" cy="239" r="11"/><path d="M851 251h14l9 49h-31zm-7 47h8l-4 29h-8zm20 0h8l7 29h-8z"/></g>
+  <path d="M42 218h220" stroke="#657f88" stroke-width="7"/><path d="M55 219v38m194-38v38" stroke="#657f88" stroke-width="5"/>
+</svg>

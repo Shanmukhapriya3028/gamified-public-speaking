@@ -1,0 +1,9 @@
+<main class="history-page"><header><p class="eyebrow">YOUR PROGRESS</p><h1>Challenge history</h1><p>Your completed evaluations, transcripts, and scores.</p></header>
+  <p *ngIf="loading" role="status">Loading your challenge history…</p><p class="error" *ngIf="error" role="alert">{{ error }}</p>
+  <section class="history-card" *ngFor="let attempt of attempts">
+    <div class="attempt-top"><div><p class="eyebrow">{{ attempt.category }}</p><h2>{{ attempt.challengeName }}</h2><p>{{ attempt.completedAt | date:'medium' }} · {{ attempt.durationSeconds | number:'1.0-0' }} sec</p></div><div class="result-score"><strong>{{ attempt.overallScore }}</strong><small>/100</small></div></div>
+    <div class="attempt-meta"><span>+{{ attempt.xpEarned }} XP</span><span class="status">{{ attempt.status }}</span></div>
+    <details><summary>Review transcript and evaluation</summary><p class="transcript">{{ attempt.transcript }}</p><div class="skills"><article *ngFor="let criterion of attempt.evaluation?.criteria"><strong>{{ criterion.criterion | titlecase }}</strong><span>{{ criterion.score }}/100</span><p>{{ criterion.explanation }}</p></article></div></details>
+  </section>
+  <p class="empty" *ngIf="!loading && !error && attempts.length === 0">No completed challenges yet. Your evaluated speaking practices will be saved here.</p>
+</main>

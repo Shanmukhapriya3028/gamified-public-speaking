@@ -1,0 +1,26 @@
+<section class="start-challenge-container">
+  <p class="eyebrow">PICK YOUR NEXT PRACTICE</p>
+  <h1>Speaking Activities</h1>
+  <p class="intro">Choose an activity to see its prompt and get ready to practise.</p>
+
+  <div class="challenge-list">
+    <button type="button" class="challenge-item" *ngFor="let activity of activities"
+      [class.selected]="selectedActivity?.id === activity.id"
+      [attr.aria-pressed]="selectedActivity?.id === activity.id"
+      (click)="selectActivity(activity)">
+      <span class="duration">{{ activity.durationMinutes }} minutes</span>
+      <h2>{{ activity.name }}</h2>
+      <p>{{ activity.description }}</p>
+      <span class="choose-label">{{ selectedActivity?.id === activity.id ? 'Selected' : 'View prompt →' }}</span>
+    </button>
+  </div>
+
+  <article class="challenge-detail" *ngIf="selectedActivity as activity" aria-live="polite">
+    <p class="eyebrow">YOUR PROMPT · {{ activity.durationMinutes }} MINUTES</p>
+    <h2>{{ activity.name }}</h2>
+    <p>{{ activity.prompt }}</p>
+    <h3>How to approach it</h3>
+    <ol><li *ngFor="let instruction of activity.instructions">{{ instruction }}</li></ol>
+    <button type="button" class="begin-button" (click)="beginActivity()">Begin Challenge</button>
+  </article>
+</section>

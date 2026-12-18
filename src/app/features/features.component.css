@@ -1,0 +1,110 @@
+/* Overall container styling for the features page */
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #3498db, #8e44ad); /* Gradient background */
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    color: #fff;
+    text-align: center;
+    height: 100%; /* Make sure the container fills the height of the screen */
+  }
+  
+  /* Title for the Features section */
+  .features-title {
+    font-size: 48px;
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  
+  /* Introductory text with larger font */
+  .intro-text {
+    font-size: 22px;
+    color: #ecf0f1;
+    margin-bottom: 50px;
+    line-height: 1.6;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Grid layout for the feature cards */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    justify-items: center;
+    margin-bottom: 40px;
+  }
+  
+  /* Feature card styling */
+  .feature-item {
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #e0e0e0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    color: #333;
+  }
+  
+  /* Hover effect for feature cards */
+  .feature-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    background-color: #ecf0f1;
+  }
+  
+  /* Feature title styling */
+  .feature-item h3 {
+    font-size: 28px;
+    color: #2980b9;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  
+  /* Feature description styling */
+  .feature-item p {
+    font-size: 18px;
+    color: #7f8c8d;
+    line-height: 1.6;
+  }
+  
+  /* Responsive design: Mobile and tablet support */
+  @media screen and (max-width: 768px) {
+    /* Stack the cards in a single column for smaller devices */
+    .feature-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  
+    .features-title {
+      font-size: 36px;
+    }
+  
+    .intro-text {
+      font-size: 18px;
+    }
+  
+    .feature-item {
+      padding: 30px;
+    }
+  }
+  
+  @media screen and (max-width: 1024px) {
+    .feature-item {
+      padding: 40px;
+    }
+  
+    .features-title {
+      font-size: 44px;
+    }
+  }
+  

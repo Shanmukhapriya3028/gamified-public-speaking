@@ -1,0 +1,113 @@
+<main class="practice-page">
+  <header class="practice-header">
+    <div><p class="eyebrow">SPEAKING PRACTICE</p><h1>{{ challengeName }}</h1></div>
+    <span class="language-chip">{{ expectedLanguage === 'en' ? 'English challenge' : expectedLanguage }}</span>
+  </header>
+
+  <section class="prompt-card" aria-label="Challenge prompt">
+    <div class="prompt-copy"><p class="eyebrow">YOUR PROMPT · {{ durationMinutes }} MIN</p><h2>{{ prompt }}</h2>
+      <ol><li *ngFor="let instruction of instructions">{{ instruction }}</li></ol>
+    </div>
+    <img *ngIf="activityId === 'picture-description'" class="activity-picture" src="assets/train-station.svg" alt="A busy train station at sunrise" />
+  </section>
+
+  <section class="recording-card" aria-label="Recording controls">
+    <div class="video-container">
+      <video #liveVideo class="live-video" autoplay muted playsinline [muted]="true" [autoplay]="true" [hidden]="!isRecording" aria-label="Muted live camera preview"></video>
+      <div class="video-placeholder" *ngIf="!isRecording && !videoUrl"><span aria-hidden="true">◉</span><p>Your camera preview will appear here while recording.</p></div>
+      <video *ngIf="videoUrl" class="recorded-video" controls playsinline [src]="videoUrl" aria-label="Recorded practice video"></video>
+    </div>
+    <div class="record-controls">
+      <p *ngIf="isRecording" class="recording-timer" role="timer">{{ formattedTime }}</p>
+      <p class="recording-status" *ngIf="isRecording || isFinalizing" role="status">{{ recordingStatus }}</p>
+      <button type="button" class="button primary" *ngIf="!isRecording" [disabled]="isStarting || isFinalizing || isSubmitting" (click)="startRecording()">
+        {{ isFinalizing ? 'Saving recording…' : isStarting ? 'Connecting…' : videoUrl ? 'Record Again' : 'Start Recording' }}
+      </button>
+      <button type="button" class="button danger" *ngIf="isRecording" (click)="stopRecording()">Stop Recording</button>
+      <p class="saved-hint" *ngIf="videoUrl && !isRecording">{{ recordingStatus }} · Your recording stays here if evaluation needs to be retried.</p>
+    </div>
+  </section>
+
+  <p class="error-banner" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <section class="recording-review" *ngIf="videoUrl && !isRecording" aria-label="Recording review">
+    <div><p class="eyebrow">REVIEW BEFORE SUBMITTING</p><h2>Your recording</h2></div>
+    <audio #recordedAudio controls preload="metadata" [src]="videoUrl" aria-label="Recorded audio playback"></audio>
+    <details><summary>Open video playback</summary><video #recordedVideo class="review-video" controls playsinline [src]="videoUrl"></video></details>
+    <div class="review-actions">
+      <button type="button" class="button secondary" [disabled]="isSubmitting" (click)="startRecording()">Record Again</button>
+      <button type="button" class="button primary" [disabled]="isSubmitting" (click)="submitRecording()">
+        {{ isSubmitting ? 'Working…' : transcriptionResult && workflowState === 'evaluation-failed' ? 'Retry Evaluation' : 'Submit Recording' }}
+      </button>
+    </div>
+  </section>
+
+  <section class="workflow-status" *ngIf="isSubmitting" role="status" aria-live="polite" aria-busy="true">
+    <span class="spinner" aria-hidden="true"></span><div><strong>{{ workflowMessage }}</strong><p>Your recording remains available while we check the transcript and assessment.</p></div>
+  </section>
+  <section class="assessment-error" *ngIf="submissionError" role="alert">
+    <span class="error-icon" aria-hidden="true">!</span><div><strong>{{ workflowMessage }}</strong><p>{{ submissionError }}</p>
+      <button type="button" class="text-action" *ngIf="workflowState === 'no-speech' || workflowState === 'insufficient-response'" (click)="practiceAgain()">Record Again</button>
+    </div>
+  </section>
+
+  <section class="results" *ngIf="evaluationResult as result" aria-live="polite">
+    <section class="xp-reward" *ngIf="result.gamification as reward" aria-live="polite">
+      <div><p class="eyebrow">{{ reward.alreadyCompleted ? 'ALREADY COUNTED' : 'CHALLENGE COMPLETE' }}</p><strong>+{{ reward.xpEarned }} XP</strong><span *ngIf="reward.currentLevel"> · Level {{ reward.currentLevel }}</span></div>
+      <p *ngIf="reward.alreadyCompleted">This recording has already earned its reward.</p>
+      <p *ngIf="!reward.alreadyCompleted">Your XP, streak, and challenge history have been saved.</p>
+      <div class="unlocked-badges" *ngIf="reward.newlyUnlockedBadges.length"><article *ngFor="let badge of reward.newlyUnlockedBadges"><span>{{ badge.icon }}</span><div><b>Achievement unlocked · {{ badge.name }}</b><small>{{ badge.description }}</small></div></article></div>
+    </section>
+    <header class="results-hero">
+      <div class="results-title"><p class="eyebrow">AI SPEAKING ASSESSMENT</p><h2>Your Speaking Performance</h2>
+        <p>{{ challengeName }} <span>·</span> {{ result.evaluatedAt | date:'medium' }}</p>
+      </div>
+      <div class="score-ring" [style.--score]="result.evaluation.overallScore + '%'" [attr.aria-label]="'Overall score ' + result.evaluation.overallScore + ' out of 100'">
+        <div><strong>{{ result.evaluation.overallScore }}</strong><span>out of 100</span></div>
+      </div>
+      <div class="performance-copy"><span class="performance-pill">{{ performanceLabel }}</span><h3>{{ result.evaluation.overallFeedback }}</h3>
+        <p>{{ result.metrics.durationSeconds | number:'1.0-0' }} sec <span>·</span> {{ result.metrics.wordCount }} words <span>·</span> {{ result.metrics.wordsPerMinute }} WPM</p>
+      </div>
+    </header>
+
+    <section class="skill-section">
+      <div class="section-heading"><div><p class="eyebrow">ASSESSMENT</p><h2>Skill breakdown</h2></div><span>Evidence-based coaching</span></div>
+      <div class="skill-grid">
+        <article class="skill-card" *ngFor="let skill of skillAssessments">
+          <div class="skill-top"><div><h3>{{ skill.name }}</h3><p>{{ skill.score === null ? 'Acoustic analysis unavailable' : skill.explanation }}</p></div>
+            <strong *ngIf="skill.score !== null" class="skill-score">{{ skill.score }}<small>/100</small></strong>
+            <strong *ngIf="skill.score === null" class="not-scored">Not scored</strong>
+          </div>
+          <div class="progress-track" *ngIf="skill.score !== null"><span [style.width.%]="skill.score"></span></div>
+          <details *ngIf="skill.criterion" class="skill-detail">
+            <summary>View evidence and coaching</summary>
+            <p *ngIf="skill.strengths"><b>What went well</b><br>{{ skill.strengths }}</p>
+            <p *ngIf="skill.improvements"><b>Try next</b><br>{{ skill.improvements }}</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="feedback-grid">
+      <article class="feedback-card"><span class="feedback-icon positive" aria-hidden="true">✓</span><div><h3>Strengths</h3><ul><li *ngFor="let item of result.evaluation.strengths">{{ item }}</li></ul></div></article>
+      <article class="feedback-card"><span class="feedback-icon improve" aria-hidden="true">↗</span><div><h3>Focus areas</h3><ul><li *ngFor="let item of result.evaluation.weaknesses">{{ item }}</li></ul></div></article>
+      <article class="feedback-card recommendation"><span class="feedback-icon practice" aria-hidden="true">✦</span><div><h3>Next practice</h3><ul><li *ngFor="let item of result.evaluation.suggestions">{{ item }}</li></ul><p>{{ result.evaluation.practiceRecommendation }}</p></div></article>
+    </section>
+
+    <section #transcriptCard class="transcript-card" aria-label="Recognized transcript">
+      <header><div><p class="eyebrow">TRANSCRIPT · {{ result.detectedLanguage }}</p><h2>Your words</h2><p>{{ result.metrics.wordCount }} words · {{ result.metrics.durationSeconds | number:'1.0-0' }} sec</p></div>
+        <button type="button" class="button secondary compact" (click)="copyTranscript()">Copy transcript</button>
+      </header>
+      <details class="transcript-content" open><summary>Read full transcript</summary><p>{{ result.transcript }}</p></details>
+      <span class="copy-message" *ngIf="copyMessage" role="status">{{ copyMessage }}</span>
+    </section>
+
+    <section class="practice-again">
+      <div><p class="eyebrow">KEEP BUILDING CONFIDENCE</p><h2>One practice at a time.</h2><p>Use this feedback in your next speaking session.</p></div>
+      <div class="practice-actions"><button type="button" class="button primary" (click)="practiceAgain()">Practice Again</button>
+        <button type="button" class="button secondary" (click)="tryAnotherChallenge()">Try Another Challenge</button>
+        <button type="button" class="button quiet" (click)="reviewRecording()">Review Recording</button>
+      </div>
+    </section>
+  </section>
+</main>

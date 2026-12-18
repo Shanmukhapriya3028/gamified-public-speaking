@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+html { scroll-behavior:smooth; scroll-padding-top:18px; }
+body { margin: 0; font-family:Inter,"Segoe UI",Arial,sans-serif; }
+.evaluation-loading,.evaluation-results { max-width: 900px; margin: 22px auto; padding: 24px; border: 1px solid #d4e1ec; border-radius: 16px; background: #fff; color: #18324b; }
+.evaluation-loading { display: flex; align-items: center; gap: 14px; color: #40576b; }
+.evaluation-loading p { margin: 0; }
+.loading-spinner { width: 22px; height: 22px; flex: 0 0 22px; border: 3px solid #d4e1ec; border-top-color: #207a63; border-radius: 50%; animation: evaluation-spin .8s linear infinite; }
+@keyframes evaluation-spin { to { transform: rotate(360deg); } }
+.results-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.results-heading h2 { margin: 4px 0 0; color: #183d5e; }
+.overall-score { display: flex; align-items: baseline; gap: 6px; color: #207a63; }
+.overall-score strong { font-size: 2.4rem; }
+.overall-score span { color: #526678; }
+.evaluation-metrics,.skill-grid,.feedback-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.evaluation-metrics div,.skill-card,.feedback-grid article { padding: 15px; border: 1px solid #e0e9ef; border-radius: 11px; background: #f8fbfd; }
+.evaluation-metrics div { display: flex; flex-direction: column; gap: 4px; }
+.evaluation-metrics strong { color: #183d5e; font-size: 1.4rem; }
+.evaluation-metrics span,.skill-card small { color: #526678; font-size: .86rem; }
+.evaluation-results h3 { color: #183d5e; }
+.skill-card > div { display: flex; justify-content: space-between; gap: 8px; }
+.skill-card b { color: #207a63; white-space: nowrap; }
+.skill-card p,.feedback-grid li,.transcript-panel p { color: #526678; line-height: 1.6; }
+.pronunciation-card { background: #f5f6f7; }
+.feedback-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.feedback-grid h3 { margin-top: 0; }
+.feedback-grid ul { padding-left: 20px; }
+.transcript-panel { padding: 15px; border-radius: 10px; background: #f8fbfd; }
+.transcript-panel summary { color: #226d91; font-weight: 700; cursor: pointer; }
+.transcript-panel p { white-space: pre-wrap; }
+@media (max-width: 680px) { .evaluation-loading,.evaluation-results { margin: 16px; padding: 18px; } .evaluation-metrics,.skill-grid,.feedback-grid { grid-template-columns: 1fr; } .results-heading { align-items: flex-start; } }

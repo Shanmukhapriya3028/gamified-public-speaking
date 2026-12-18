@@ -1,0 +1,8 @@
+<div class="admin-container">
+    <h1>Admin Panel</h1>
+    <p>Manage user data and track app performance.</p>
+    <button type="button" (click)="showUnavailableSection('User records')">View Users</button>
+    <button type="button" (click)="showUnavailableSection('Analytics')">View Analytics</button>
+    <p *ngIf="message" role="status">{{ message }}</p>
+  </div>
+  

@@ -1,0 +1,14 @@
+<section class="auth-shell">
+  <div class="auth-aside"><a routerLink="/" class="auth-brand"><span>✦</span> SpeakUp</a><p class="auth-kicker">GOOD TO HAVE YOU BACK</p><h1>Your voice is<br><em>worth hearing.</em></h1><p>Pick up where you left off. Your challenges and progress are waiting.</p><div class="aside-note">One practice at a time, one step forward</div></div>
+  <div class="auth-panel login-panel">
+    <a routerLink="/" class="mobile-brand">✦ SpeakUp</a>
+    <p class="eyebrow">WELCOME BACK</p><h2>Sign in to SpeakUp</h2><p class="form-intro">Continue building your speaking confidence.</p>
+    <form (ngSubmit)="submitLogin()" #loginForm="ngForm" novalidate>
+      <div class="field"><label for="username">Username or email</label><input type="text" id="username" name="username" [(ngModel)]="username" #usernameField="ngModel" autocomplete="username" required placeholder="Enter your username or email" /><small class="field-error" *ngIf="usernameField.invalid && (usernameField.touched || loginForm.submitted)">Enter your username or email.</small></div>
+      <div class="field"><label for="password">Password</label><div class="password-wrap"><input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="password" #passwordField="ngModel" autocomplete="current-password" required placeholder="Enter your password" /><button type="button" class="show-password" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? 'Hide' : 'Show' }}</button></div><small class="field-error" *ngIf="passwordField.invalid && (passwordField.touched || loginForm.submitted)">Enter your password.</small></div>
+      <p *ngIf="message" class="form-error" role="alert">{{ message }}</p>
+      <button type="submit" class="submit-btn" [disabled]="loginForm.invalid || loading"><span *ngIf="loading" class="spinner"></span>{{ loading ? 'Signing you in…' : 'Sign in' }} <span *ngIf="!loading">→</span></button>
+    </form>
+    <p class="redirect">New to SpeakUp? <a routerLink="/signup">Create an account</a></p>
+  </div>
+</section>

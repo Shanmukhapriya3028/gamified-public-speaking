@@ -1,0 +1,119 @@
+/* Body styling for the about page */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: #f0f5f9; /* Light background with blue hue */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #34495e;
+  }
+  
+  /* About container */
+  .about-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  
+  /* Main content of the about page */
+  .about-content {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  
+  /* Title for the about section */
+  .about-title {
+    font-size: 36px;
+    font-weight: 600;
+    color: #2980b9; /* Soft blue color */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  
+  /* Description of the about section */
+  .about-description {
+    font-size: 18px;
+    color: #7f8c8d;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Container for Mission and Vision sections */
+  .mission-vision-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  
+  /* Mission Section */
+  .mission-container, .vision-container {
+    background: linear-gradient(135deg, #3498db, #8e44ad); /* Blue gradient background */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 48%;
+    box-sizing: border-box;
+    text-align: left;
+    color: #fff;
+  }
+  
+  /* Title of Mission and Vision */
+  .mission-title, .vision-title {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Description of Mission and Vision */
+  .mission-description, .vision-description {
+    font-size: 16px;
+    color: #ecf0f1;
+    line-height: 1.8;
+  }
+  
+  /* Responsive design for smaller screens */
+  @media screen and (max-width: 768px) {
+    .about-title {
+      font-size: 28px;
+    }
+  
+    .about-description {
+      font-size: 16px;
+    }
+  
+    .mission-vision-container {
+      flex-direction: column;
+    }
+  
+    .mission-container, .vision-container {
+      width: 100%;
+    }
+  
+    .mission-title, .vision-title {
+      font-size: 20px;
+    }
+  
+    .mission-description, .vision-description {
+      font-size: 14px;
+    }
+  }
+  
