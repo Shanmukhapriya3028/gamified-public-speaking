@@ -1,50 +1,247 @@
-# GamifiedSpeakingApp
+# 🎤 Gamified Public Speaking Application
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+An AI-powered, gamified public speaking platform designed to help users improve their communication and presentation skills through interactive speaking challenges, speech analysis, and personalized feedback.
 
-## Development server
+The application combines speech recognition, AI-based evaluation, and gamification features to make public speaking practice engaging, measurable, and effective.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## 🚀 Features
 
-## Speech transcription and evaluation API
+### 1. User Authentication
+- User registration and login.
+- Secure password hashing.
+- Session management.
+- Protected application routes.
+- Individual user profiles.
 
-During development, `proxy.conf.json` forwards `/api` requests to the Node API on port 3000. Signed-in users submit recordings as `multipart/form-data` to `POST /api/transcriptions`; the server validates and transcribes the audio with Groq Whisper. `POST /api/evaluations` accepts the server-issued recording ID, evaluates the stored transcript with Groq chat completions, and saves the result. Pronunciation remains unscored because this integration does not perform phonetic/acoustic analysis.
+### 2. Speaking Challenges
+- Interactive public speaking challenges.
+- Different speaking topics and prompts.
+- Picture description and other speaking exercises.
+- Challenge-based practice sessions.
 
-Requirements: Node.js 22.13 or newer and a Groq API key.
+### 3. Voice Recording
+- Record responses using a microphone.
+- Play recorded audio.
+- Record again before submission.
+- Submit recordings for AI evaluation.
 
-1. Set `GROQ_API_KEY` in the root `.env` using a key created at <https://console.groq.com/keys>. Keep it in the backend only; never put it in Angular source or `src/environments`.
-2. Start the API in one terminal with `npm run start:api`.
-3. Start Angular in a second terminal with `npm start`, then submit a recording from `http://localhost:4200`.
-4. Run backend tests with `npm run test:api`; run frontend tests with `npm test -- --watch=false --browsers=ChromeHeadless`.
+### 4. AI-Powered Speech Evaluation
+- Speech-to-text transcription using Groq Whisper.
+- AI-powered evaluation of spoken responses.
+- Overall performance score.
+- Fluency analysis.
+- Grammar assessment.
+- Vocabulary evaluation.
+- Speaking pace analysis.
+- Filler-word detection.
+- Content relevance and response structure feedback.
+- Personalized suggestions for improvement.
 
-Set `GROQ_TRANSCRIPTION_MODEL`, `GROQ_EVALUATION_MODEL`, `MAX_UPLOAD_MB`, `PORT`, and `FRONTEND_ORIGIN` in `.env` to override defaults. Defaults are `whisper-large-v3-turbo` and `openai/gpt-oss-20b`. Groq accepts FLAC, MP3, MP4, MPEG, MPGA, M4A, OGG, WAV, and WebM uploads; raw AAC is rejected with a clear error. API errors are returned to the client without discarding the local recording, so submission can be retried.
+### 5. Gamification
+- XP points for completing eligible challenges.
+- Level progression.
+- Daily practice streaks.
+- Achievement badges.
+- Challenge history.
+- Leaderboard to compare user progress.
 
-See Groq's current [speech-to-text documentation](https://console.groq.com/docs/speech-to-text), [structured outputs documentation](https://console.groq.com/docs/structured-outputs), and [pricing](https://groq.com/pricing/) for model access, upload limits, rate limits, and current costs.
+### 6. Progress Tracking
+- Track speaking performance.
+- View previous challenge attempts.
+- Review AI-generated feedback.
+- Monitor improvement over time.
 
-## Accounts and persistent gamification data
+## 🛠️ Technologies Used
 
-The backend uses Node's built-in SQLite API (`node:sqlite`) and initializes its schema and seed badge definitions on startup. The default persistent database is `data/speaking.sqlite` in the project root. Set `DATABASE_PATH` to override it. The database, WAL, and shared-memory files are ignored by Git; back up the database file to preserve progress.
+| Category | Technologies |
+|---|---|
+| Frontend | Angular, TypeScript, HTML, CSS |
+| Backend | Node.js |
+| Backend Framework | Express.js / existing Node.js API |
+| Database | SQLite |
+| AI Evaluation | Groq API |
+| Speech Recognition | Groq Whisper |
+| AI Language Model | Groq-compatible chat completion model |
+| Authentication | Secure password hashing and session management |
+| Development Tools | Visual Studio Code, Codex, npm |
 
-Users register with a unique username and password. Passwords are stored as scrypt hashes. The API uses random, database-backed sessions in HttpOnly, SameSite cookies; user profiles, recordings, evaluations, XP transactions, streaks, badges, and challenge history are scoped to the signed-in account. Streak dates use UTC calendar days. XP rules can be changed with `XP_COMPLETION`, `XP_GOOD_BONUS`, `XP_EXCELLENT_BONUS`, and `XP_DAILY_BONUS` in `.env`.
+## 🏗️ Application Architecture
 
-Progress endpoints: `GET /api/profile`, `/api/progress`, `/api/xp`, `/api/streak`, `/api/badges`, `/api/history`, and `/api/leaderboard?period=all|weekly`. Registration/login are `POST /api/auth/register` and `/api/auth/login`; sign out is `POST /api/auth/logout`.
+```text
+                    User
+                     |
+                     v
+             Angular Frontend
+                     |
+              HTTP API Requests
+                     |
+                     v
+              Node.js Backend
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+      Database    Groq API   Authentication
+      (SQLite)       |          |
+                     v          |
+              Speech-to-Text    |
+                     |          |
+                     v          |
+               AI Evaluation    |
+                     |          |
+                     v          |
+              Scores & Feedback |
+                     |          |
+                     +----------+
+                          |
+                          v
+                  Angular Results UI
+```
 
-## Code scaffolding
+## 📋 Prerequisites
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Install the following before running the project:
 
-## Build
+- Node.js (LTS version recommended).
+- npm.
+- Visual Studio Code.
+- A Groq API key.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## ⚙️ Installation and Setup
 
-## Running unit tests
+### 1. Clone the Repository
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
 
-## Running end-to-end tests
+### 2. Navigate to the Project Folder
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```powershell
+cd E:\gamified-speaking-app
+```
 
-## Further help
+### 3. Install Dependencies
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+Add the following configuration using your own Groq API key and the model names supported by your backend:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_TRANSCRIPTION_MODEL=your_transcription_model
+GROQ_EVALUATION_MODEL=your_evaluation_model
+```
+
+**Important:**
+- Replace the placeholder values with your actual configuration.
+- Never upload `.env` to GitHub.
+- Keep API keys exclusively on the backend.
+- Refer to `.env.example` if available.
+
+### 5. Start the Backend
+
+Open a terminal in the project directory:
+
+```powershell
+npm.cmd run start:api
+```
+
+The backend should start on:
+
+```text
+http://localhost:3000
+```
+
+### 6. Start the Frontend
+
+Open another terminal in the project directory:
+
+```powershell
+npm.cmd start
+```
+
+Open the frontend in your browser:
+
+```text
+http://localhost:4200
+```
+
+## 🔄 Application Workflow
+
+1. Open the application landing page.
+2. Register a new account.
+3. Log in using the registered credentials.
+4. Access the personalized dashboard.
+5. Select a speaking challenge.
+6. Read the speaking prompt.
+7. Record your response using the microphone.
+8. Listen to the recording or record again.
+9. Submit the recording for evaluation.
+10. Receive a transcript, performance score, and AI-generated feedback.
+11. Earn XP and achievements for eligible completed challenges.
+12. Track progress through the dashboard, history, badges, and leaderboard.
+
+## 📁 Project Structure
+
+```text
+gamified-speaking-app/
+│
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── guards/
+│   │   ├── app-routing.module.ts
+│   │   ├── app.component.ts
+│   │   └── app.module.ts
+│   │
+│   ├── assets/
+│   └── styles.css
+│
+├── server/
+│   ├── app.mjs
+│   └── ...
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+*Note: This is a high-level structure. Actual folders and filenames may differ depending on the current implementation.*
+
+## 🔐 Security
+
+- Passwords are stored using secure hashing.
+- API keys are maintained in backend environment variables.
+- Protected routes restrict unauthorized access.
+- User-specific data is associated with authenticated accounts.
+- Environment files containing secrets should not be committed to version control.
+
+## 🎯 Project Objective
+
+The main objective of this project is to make public speaking practice accessible, interactive, and effective.
+
+By combining AI-powered speech evaluation with gamification, the platform encourages consistent practice, provides actionable feedback, and helps users build confidence in communication.
+
+## 🔮 Future Enhancements
+
+- Advanced pronunciation and voice analysis.
+- Personalized speaking improvement plans.
+- More interactive speaking challenge categories.
+- Detailed performance analytics.
+- Adaptive difficulty levels.
+- Enhanced speech delivery insights.
+
+## 👩‍💻 Development
+
+This project is developed as an AI-powered application integrating web technologies, speech recognition, natural language processing, and gamification to improve public speaking skills.
